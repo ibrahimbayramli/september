@@ -14,34 +14,11 @@ Repository: [github.com/ibrahimbayramli/september](https://github.com/ibrahimbay
 </dependency>
 ```
 
-Published artifacts: parent POM `september` and the starter JAR. Example apps are **not** published.
+Published artifacts: parent POM `september` and the starter JAR.
 
 Target stack: **Java 21+**, **Spring Boot 4.1.x**. Default UI: [http://localhost:8080/monitor](http://localhost:8080/monitor)
 
-## Modules
-
-| Path | Artifact | Maven Central |
-| --- | --- | --- |
-| `september-spring-boot-starter` | `september-spring-boot-starter` | yes |
-| `examples/maven` | `september-examples-maven` | no |
-| `examples/gradle` | Gradle example | no |
-
-## Maven example
-
-```bash
-mvn -q verify
-mvn -pl examples/maven spring-boot:run
-```
-
-Then open `/monitor` and `/monitor/metrics`.
-
-## Gradle example
-
-```bash
-mvn -q install -DskipTests
-cd examples/gradle
-./gradlew bootRun
-```
+## Gradle
 
 ```kotlin
 repositories {
@@ -113,7 +90,7 @@ Requires a Sonatype Central Portal account, a `~/.m2/settings.xml` server id `ce
 mvn -Pcentral -pl september-spring-boot-starter -am deploy
 ```
 
-Examples are skipped (`maven.deploy.skip`). Then publish the deployment in the Central Portal.
+Then publish the deployment in the Central Portal.
 
 ## Screens
 

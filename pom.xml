@@ -50,7 +50,6 @@
 
 	<modules>
 		<module>september-spring-boot-starter</module>
-		<module>examples/maven</module>
 	</modules>
 
 	<properties>
