@@ -10,7 +10,7 @@ Repository: [github.com/ibrahimbayramli/september](https://github.com/ibrahimbay
 <dependency>
 	<groupId>io.github.ibrahimbayramli</groupId>
 	<artifactId>september-spring-boot-starter</artifactId>
-	<version>0.1.0-SNAPSHOT</version>
+	<version>0.1.0</version>
 </dependency>
 ```
 
@@ -82,9 +82,6 @@ Dangerous endpoints (`shutdown`, `heapdump`, `env` with `show-values: always`) s
 ## Publish to Maven Central
 
 Requires a Sonatype Central Portal account, a `~/.m2/settings.xml` server id `central`, and a GPG key. The GitHub repository name is `september`; keep SCM URLs pointed at that repo.
-
-1. Drop `-SNAPSHOT` from the version.
-2. Deploy:
 
 ```bash
 mvn -Pcentral -pl september-spring-boot-starter -am deploy
