@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: actuator-dashboard-sample
+
+server:
+  port: 8080
+
+actuator:
+  dashboard:
+    enabled: true
+    base-path: /monitor
+    title: Actuator Dashboard
+    logo-path: /actuator-dashboard/logo.svg
+    cache-admin-enabled: false
