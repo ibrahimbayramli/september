@@ -4,13 +4,13 @@
 	<meta charset="UTF-8"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1"/>
 	<title th:text="${pageTitle} + ' · ' + ${dashboardTitle}">Actuator Dashboard</title>
-	<link rel="icon" th:href="${dashboardLogoPath}" type="image/svg+xml"/>
+	<link rel="icon" th:href="${dashboardLogoPath}" type="image/png"/>
 	<link rel="stylesheet" th:href="@{${dashboardCssPath}}"/>
 </head>
 <body>
 <header class="topbar">
 	<a class="brand" th:href="@{${dashboardBasePath}}">
-		<img class="brand-logo" th:src="${dashboardLogoPath}" alt="" width="28" height="28"/>
+		<img class="brand-logo" th:src="${dashboardLogoPath}" alt="Actuator Dashboard" width="36" height="36"/>
 		<span class="brand-text" th:text="${dashboardTitle}">Actuator Dashboard</span>
 	</a>
 	<nav class="nav">

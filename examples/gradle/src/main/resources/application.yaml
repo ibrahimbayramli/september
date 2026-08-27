@@ -10,7 +10,7 @@ actuator:
     enabled: true
     base-path: /monitor
     title: Actuator Dashboard
-    logo-path: /actuator-dashboard/logo.svg
+    logo-path: /actuator-dashboard/logo.png
     cache-admin-enabled: false
 
 info:

@@ -43,7 +43,7 @@ class DashboardAutoConfigurationSmokeTest {
 
 		assertThat(home.getStatusCode()).isEqualTo(HttpStatus.OK);
 		assertThat(home.getBody()).contains("Test Monitor");
-		assertThat(home.getBody()).contains("actuator-dashboard/logo.svg");
+		assertThat(home.getBody()).contains("actuator-dashboard/logo.png");
 		assertThat(home.getBody()).contains("Endpoint Explorer");
 
 		ResponseEntity<String> metrics = client.get()

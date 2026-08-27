@@ -59,7 +59,7 @@ actuator:
     enabled: true
     base-path: /monitor
     title: Acme Monitor
-    logo-path: /actuator-dashboard/logo.svg
+    logo-path: /actuator-dashboard/logo.png
     cache-admin-enabled: false
 ```
 
@@ -68,7 +68,7 @@ actuator:
 | `actuator.dashboard.enabled` | `true` | Set `false` to disable the UI completely |
 | `actuator.dashboard.base-path` | `/monitor` | Path prefix on the host port |
 | `actuator.dashboard.title` | `Actuator Dashboard` | Top-bar / document title |
-| `actuator.dashboard.logo-path` | `/actuator-dashboard/logo.svg` | Logo URL (starter static or host override) |
+| `actuator.dashboard.logo-path` | `/actuator-dashboard/logo.png` | Logo URL (starter static or host override) |
 | `actuator.dashboard.cache-admin-enabled` | `false` | Optional localhost-only cache admin |
 
 Static assets live under `/actuator-dashboard/**`. Templates load from the starter JAR (`classpath:/templates/actuator-dashboard/`).

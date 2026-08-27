@@ -23,7 +23,7 @@ public class DashboardProperties {
 	/**
 	 * Public URL of the logo image served from the starter (or a host override).
 	 */
-	private String logoPath = "/actuator-dashboard/logo.svg";
+	private String logoPath = "/actuator-dashboard/logo.png";
 
 	/**
 	 * Enables the optional localhost-only cache admin UI.
@@ -56,7 +56,7 @@ public class DashboardProperties {
 
 	public String getLogoPath() {
 		return logoPath == null || logoPath.isBlank()
-				? "/actuator-dashboard/logo.svg"
+				? "/actuator-dashboard/logo.png"
 				: logoPath.trim();
 	}
 

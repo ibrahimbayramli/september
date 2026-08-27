@@ -68,12 +68,13 @@ a:hover {
 }
 
 .brand-logo {
-	width: 1.75rem;
-	height: 1.75rem;
-	border-radius: 0.45rem;
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 0.5rem;
 	display: block;
 	object-fit: cover;
-	background: var(--accent);
+	background: #e8dfd0;
+	border: 1px solid var(--line);
 }
 
 .brand-mark {

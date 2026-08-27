@@ -22,7 +22,7 @@
 			"name": "actuator.dashboard.logo-path",
 			"type": "java.lang.String",
 			"description": "Public URL of the logo image (starter default or a host static resource).",
-			"defaultValue": "/actuator-dashboard/logo.svg"
+			"defaultValue": "/actuator-dashboard/logo.png"
 		},
 		{
 			"name": "actuator.dashboard.cache-admin-enabled",
