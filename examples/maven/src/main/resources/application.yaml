@@ -1,22 +1,22 @@
 spring:
   application:
-    name: actuator-dashboard-examples-maven
+    name: september-examples-maven
 
 server:
   port: 8080
 
-actuator:
+september:
   dashboard:
     enabled: true
     base-path: /monitor
-    title: Actuator Dashboard
-    logo-path: /actuator-dashboard/logo.png
+    title: September
+    logo-path: /september/logo.png
     cache-admin-enabled: false
 
 info:
   app:
     name: ${spring.application.name}
-    description: Example host for actuator-dashboard-spring-boot-starter
+    description: Example host for september-spring-boot-starter
 
 management:
   endpoints:

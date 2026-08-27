@@ -1,4 +1,4 @@
-rootProject.name = "actuator-dashboard-examples-gradle"
+rootProject.name = "september-examples-gradle"
 
 pluginManagement {
 	repositories {

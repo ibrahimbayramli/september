@@ -19,7 +19,7 @@ repositories {
 }
 
 dependencies {
-	implementation("io.github.ibrahimbayramli:actuator-dashboard-spring-boot-starter:0.1.0-SNAPSHOT")
+	implementation("io.github.ibrahimbayramli:september-spring-boot-starter:0.1.0-SNAPSHOT")
 }
 
 tasks.withType<Test> {

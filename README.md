@@ -1,18 +1,20 @@
-# Actuator Dashboard
+# September
 
 Spring Boot starter that mounts a Thymeleaf Actuator / Micrometer dashboard on the **same port** as the host application.
+
+Repository: [github.com/ibrahimbayramli/september](https://github.com/ibrahimbayramli/september)
 
 **Maven Central coordinates**
 
 ```xml
 <dependency>
 	<groupId>io.github.ibrahimbayramli</groupId>
-	<artifactId>actuator-dashboard-spring-boot-starter</artifactId>
+	<artifactId>september-spring-boot-starter</artifactId>
 	<version>0.1.0-SNAPSHOT</version>
 </dependency>
 ```
 
-Published artifacts: parent POM `actuator-dashboard` and the starter JAR. Example apps are **not** published.
+Published artifacts: parent POM `september` and the starter JAR. Example apps are **not** published.
 
 Target stack: **Java 21+**, **Spring Boot 4.1.x**. Default UI: [http://localhost:8080/monitor](http://localhost:8080/monitor)
 
@@ -20,8 +22,8 @@ Target stack: **Java 21+**, **Spring Boot 4.1.x**. Default UI: [http://localhost
 
 | Path | Artifact | Maven Central |
 | --- | --- | --- |
-| `actuator-dashboard-spring-boot-starter` | `actuator-dashboard-spring-boot-starter` | yes |
-| `examples/maven` | `actuator-dashboard-examples-maven` | no |
+| `september-spring-boot-starter` | `september-spring-boot-starter` | yes |
+| `examples/maven` | `september-examples-maven` | no |
 | `examples/gradle` | Gradle example | no |
 
 ## Maven example
@@ -47,31 +49,31 @@ repositories {
 }
 
 dependencies {
-	implementation("io.github.ibrahimbayramli:actuator-dashboard-spring-boot-starter:0.1.0")
+	implementation("io.github.ibrahimbayramli:september-spring-boot-starter:0.1.0")
 }
 ```
 
 ## Configuration
 
 ```yaml
-actuator:
+september:
   dashboard:
     enabled: true
     base-path: /monitor
     title: Acme Monitor
-    logo-path: /actuator-dashboard/logo.png
+    logo-path: /september/logo.png
     cache-admin-enabled: false
 ```
 
 | Property | Default | Meaning |
 | --- | --- | --- |
-| `actuator.dashboard.enabled` | `true` | Set `false` to disable the UI completely |
-| `actuator.dashboard.base-path` | `/monitor` | Path prefix on the host port |
-| `actuator.dashboard.title` | `Actuator Dashboard` | Top-bar / document title |
-| `actuator.dashboard.logo-path` | `/actuator-dashboard/logo.png` | Logo URL (starter static or host override) |
-| `actuator.dashboard.cache-admin-enabled` | `false` | Optional localhost-only cache admin |
+| `september.dashboard.enabled` | `true` | Set `false` to disable the UI completely |
+| `september.dashboard.base-path` | `/monitor` | Path prefix on the host port |
+| `september.dashboard.title` | `September` | Top-bar / document title |
+| `september.dashboard.logo-path` | `/september/logo.png` | Logo URL (starter static or host override) |
+| `september.dashboard.cache-admin-enabled` | `false` | Optional localhost-only cache admin |
 
-Static assets live under `/actuator-dashboard/**`. Templates load from the starter JAR (`classpath:/templates/actuator-dashboard/`).
+Static assets live under `/september/**`. Templates load from the starter JAR (`classpath:/templates/september/`).
 
 Do **not** `spring.config.import` large data YAML files just to browse `/env`.
 
@@ -102,17 +104,16 @@ Dangerous endpoints (`shutdown`, `heapdump`, `env` with `show-values: always`) s
 
 ## Publish to Maven Central
 
-Requires a Sonatype Central Portal account, a `~/.m2/settings.xml` server id `central`, and a GPG key.
+Requires a Sonatype Central Portal account, a `~/.m2/settings.xml` server id `central`, and a GPG key. The GitHub repository name is `september`; keep SCM URLs pointed at that repo.
 
-1. Rename the GitHub repository to `actuator-dashboard` so SCM URLs match (this workspace remote is still `september`).
-2. Drop `-SNAPSHOT` from the version.
-3. Deploy:
+1. Drop `-SNAPSHOT` from the version.
+2. Deploy:
 
 ```bash
-mvn -Pcentral -pl actuator-dashboard-spring-boot-starter -am deploy
+mvn -Pcentral -pl september-spring-boot-starter -am deploy
 ```
 
-Examples are skipped (`maven.deploy.skip`).
+Examples are skipped (`maven.deploy.skip`). Then publish the deployment in the Central Portal.
 
 ## Screens
 
