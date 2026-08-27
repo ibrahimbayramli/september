@@ -11,8 +11,8 @@
 	</parent>
 
 	<artifactId>actuator-dashboard-spring-boot-starter</artifactId>
-	<name>actuator-dashboard-spring-boot-starter</name>
-	<description>Auto-configuration JAR that mounts a Thymeleaf Actuator/Metrics dashboard on the host application port</description>
+	<name>Actuator Dashboard Spring Boot Starter</name>
+	<description>Spring Boot starter that mounts a Thymeleaf Actuator and Micrometer metrics dashboard on the host application port</description>
 
 	<dependencies>
 		<dependency>

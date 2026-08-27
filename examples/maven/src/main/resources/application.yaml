@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: actuator-dashboard-examples-maven
+
+server:
+  port: 8080
+
+actuator:
+  dashboard:
+    enabled: true
+    base-path: /monitor
+    title: Actuator Dashboard
+    logo-path: /actuator-dashboard/logo.svg
+    cache-admin-enabled: false
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Example host for actuator-dashboard-spring-boot-starter
+
+management:
+  endpoints:
+    access:
+      default: unrestricted
+    web:
+      exposure:
+        include: health,info,metrics,env,configprops,beans,caches,mappings,conditions,threaddump,scheduledtasks
+  endpoint:
+    loggers:
+      enabled: false
+    shutdown:
+      enabled: false
+    health:
+      show-details: always
+    env:
+      show-values: never
+  info:
+    env:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}

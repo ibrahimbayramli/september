@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	  th:replace="~{actuator-dashboard/layout :: layout('metrics', ~{::section})}">
+<head>
+	<title th:text="${pageTitle}">Metrics</title>
+</head>
+<body>
+<section>
+	<header class="page-header">
+		<div>
+			<p class="eyebrow">Micrometer</p>
+			<h1>Metrics</h1>
+			<p class="lede">Open a metric for descriptions and health guidance.</p>
+		</div>
+		<div class="search">
+			<label class="sr-only" for="q">Search metrics</label>
+			<input id="q" class="live-filter" type="search" placeholder="Filter by name…"
+				   data-filter-target="#metric-list"
+				   data-filter-empty="#metric-empty"
+				   data-filter-count="#metric-visible-count"
+				   th:value="${query}" autocomplete="off"/>
+		</div>
+	</header>
+
+	<p class="result-meta">
+		<span id="metric-visible-count" th:text="${metricCount}">0</span>
+		<span> / </span>
+		<span th:text="${metricCount}">0</span> metrics
+	</p>
+
+	<div id="metric-list" class="list-panel">
+		<a class="list-row" th:each="metric : ${metrics}"
+		   th:attr="data-filter-text=${metric.name() + ' ' + metric.unit()}"
+		   th:href="@{|${dashboardBasePath}/metrics/${metric.name()}|}">
+			<span class="list-row-main">
+				<span th:text="${metric.name()}">jvm.memory.used</span>
+				<span class="unit-badge" th:text="${metric.unit()}">bytes</span>
+			</span>
+			<span class="chevron" aria-hidden="true">→</span>
+		</a>
+		<p id="metric-empty" class="empty" hidden>No metrics matched this filter.</p>
+	</div>
+</section>
+</body>
+</html>

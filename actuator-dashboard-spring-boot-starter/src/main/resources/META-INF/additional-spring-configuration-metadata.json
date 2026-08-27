@@ -1,0 +1,34 @@
+{
+	"properties": [
+		{
+			"name": "actuator.dashboard.enabled",
+			"type": "java.lang.Boolean",
+			"description": "Whether the dashboard UI is registered on the host application port.",
+			"defaultValue": true
+		},
+		{
+			"name": "actuator.dashboard.base-path",
+			"type": "java.lang.String",
+			"description": "URL prefix for the dashboard (same port as the host). Must start with /.",
+			"defaultValue": "/monitor"
+		},
+		{
+			"name": "actuator.dashboard.title",
+			"type": "java.lang.String",
+			"description": "Brand title shown in the top bar and browser title.",
+			"defaultValue": "Actuator Dashboard"
+		},
+		{
+			"name": "actuator.dashboard.logo-path",
+			"type": "java.lang.String",
+			"description": "Public URL of the logo image (starter default or a host static resource).",
+			"defaultValue": "/actuator-dashboard/logo.svg"
+		},
+		{
+			"name": "actuator.dashboard.cache-admin-enabled",
+			"type": "java.lang.Boolean",
+			"description": "Enables the optional localhost-only cache admin UI. Requires Spring Cache + Caffeine on the host.",
+			"defaultValue": false
+		}
+	]
+}

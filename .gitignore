@@ -25,5 +25,6 @@ build/
 *.jar
 *.war
 *.log
+!**/gradle-wrapper.jar
 hs_err_pid*
 replay_pid*

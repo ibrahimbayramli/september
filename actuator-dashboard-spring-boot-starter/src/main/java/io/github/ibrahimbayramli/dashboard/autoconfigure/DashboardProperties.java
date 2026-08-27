@@ -39,7 +39,7 @@ public class DashboardProperties {
 	}
 
 	public String getBasePath() {
-		return basePath;
+		return normalizeBasePath(basePath);
 	}
 
 	public void setBasePath(String basePath) {
@@ -47,7 +47,7 @@ public class DashboardProperties {
 	}
 
 	public String getTitle() {
-		return title;
+		return title == null || title.isBlank() ? "Actuator Dashboard" : title.trim();
 	}
 
 	public void setTitle(String title) {
@@ -55,7 +55,9 @@ public class DashboardProperties {
 	}
 
 	public String getLogoPath() {
-		return logoPath;
+		return logoPath == null || logoPath.isBlank()
+				? "/actuator-dashboard/logo.svg"
+				: logoPath.trim();
 	}
 
 	public void setLogoPath(String logoPath) {
@@ -68,5 +70,19 @@ public class DashboardProperties {
 
 	public void setCacheAdminEnabled(boolean cacheAdminEnabled) {
 		this.cacheAdminEnabled = cacheAdminEnabled;
+	}
+
+	public static String normalizeBasePath(String value) {
+		if (value == null || value.isBlank()) {
+			return "/monitor";
+		}
+		String path = value.trim();
+		if (!path.startsWith("/")) {
+			path = "/" + path;
+		}
+		while (path.length() > 1 && path.endsWith("/")) {
+			path = path.substring(0, path.length() - 1);
+		}
+		return path;
 	}
 }
