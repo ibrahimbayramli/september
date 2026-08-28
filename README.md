@@ -79,16 +79,6 @@ management:
 
 Dangerous endpoints (`shutdown`, `heapdump`, `env` with `show-values: always`) stay a host responsibility. Do not expose the dashboard unauthenticated in production.
 
-## Publish to Maven Central
-
-Requires a Sonatype Central Portal account, a `~/.m2/settings.xml` server id `central`, and a GPG key. The GitHub repository name is `september`; keep SCM URLs pointed at that repo.
-
-```bash
-mvn -Pcentral -pl september-spring-boot-starter -am deploy
-```
-
-Then publish the deployment in the Central Portal.
-
 ## Screens
 
 - **Endpoints** — discovery from `/actuator` `_links`.
