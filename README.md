@@ -1,5 +1,9 @@
 # September
 
+[![CI](https://github.com/ibrahimbayramli/september/actions/workflows/ci.yml/badge.svg)](https://github.com/ibrahimbayramli/september/actions/workflows/ci.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.ibrahimbayramli/september-spring-boot-starter)](https://central.sonatype.com/artifact/io.github.ibrahimbayramli/september-spring-boot-starter)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Spring Boot starter that mounts a Thymeleaf Actuator / Micrometer dashboard on the **same port** as the host application.
 
 Repository: [github.com/ibrahimbayramli/september](https://github.com/ibrahimbayramli/september)
@@ -94,3 +98,15 @@ Dangerous endpoints (`shutdown`, `heapdump`, `env` with `show-values: always`) s
 - Intended for **local / dev**. Production: authenticate both `/monitor/**` and `/actuator/**`.
 - Cache admin (when enabled) is **localhost-only**.
 - The starter never enables `shutdown` or heap dumps by itself.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
+
+```bash
+mvn verify
+```
+
+## License
+
+[MIT](LICENSE)
