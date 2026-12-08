@@ -214,7 +214,7 @@ public class ActuatorBrowseService {
 			throw new ResponseStatusException(NOT_FOUND, "Metric not found: " + name);
 		}
 
-		Meter first = meters.getFirst();
+		Meter first = meters.get(0);
 		String baseUnit = first.getId().getBaseUnit();
 		MetricDescriptions.Description description = MetricDescriptions.describe(
 				name, first.getId().getDescription());

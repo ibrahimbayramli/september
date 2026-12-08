@@ -75,7 +75,7 @@ public class PayloadUiMapper {
 				), null));
 			}
 		}
-		rows.sort(Comparator.comparing(row -> row.cells().getFirst()));
+		rows.sort(Comparator.comparing(row -> row.cells().get(0)));
 		return new StructuredView(
 				null,
 				List.of(StructuredView.DataTable.of(
@@ -100,7 +100,7 @@ public class PayloadUiMapper {
 					summarizeDetails(value.path("details"))
 			), paths.view("health/" + component.getKey())));
 		}
-		rows.sort(Comparator.comparing(row -> row.cells().getFirst()));
+		rows.sort(Comparator.comparing(row -> row.cells().get(0)));
 
 		List<StructuredView.KeyValue> extras = new ArrayList<>();
 		JsonNode groups = root.path("groups");
@@ -146,7 +146,7 @@ public class PayloadUiMapper {
 					value.path("effectiveLevel").asString("-")
 			), paths.view("loggers/" + logger.getKey())));
 		}
-		rows.sort(Comparator.comparing(row -> row.cells().getFirst()));
+		rows.sort(Comparator.comparing(row -> row.cells().get(0)));
 		List<StructuredView.KeyValueGroup> kv = List.of();
 		JsonNode levels = root.path("levels");
 		if (levels.isArray()) {
@@ -307,7 +307,7 @@ public class PayloadUiMapper {
 							: bean.getKey()))));
 				}
 			}
-			rows.sort(Comparator.comparing(row -> row.cells().getFirst()));
+			rows.sort(Comparator.comparing(row -> row.cells().get(0)));
 			return new StructuredView(
 					null,
 					List.of(StructuredView.DataTable.of(
@@ -611,7 +611,7 @@ public class PayloadUiMapper {
 					shortenType(condition)
 			), null));
 		}
-		rows.sort(Comparator.comparing(row -> row.cells().getFirst()));
+		rows.sort(Comparator.comparing(row -> row.cells().get(0)));
 		return StructuredView.DataTable.of(
 				title + " (" + rows.size() + ")",
 				List.of("Class", "Condition"),

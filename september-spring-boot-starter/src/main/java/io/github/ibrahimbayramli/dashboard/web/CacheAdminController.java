@@ -30,7 +30,7 @@ public class CacheAdminController {
 		List<String> cacheNames = cacheAdminService.listCacheNames();
 		String selected = StringUtils.hasText(name) ? name.trim() : null;
 		if (selected == null || !cacheNames.contains(selected)) {
-			selected = cacheNames.isEmpty() ? null : cacheNames.getFirst();
+			selected = cacheNames.isEmpty() ? null : cacheNames.get(0);
 		}
 
 		CacheDetailView detail = selected == null
