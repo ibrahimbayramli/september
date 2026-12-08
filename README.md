@@ -101,7 +101,11 @@ Dangerous endpoints (`shutdown`, `heapdump`, `env` with `show-values: always`) s
 - **Metrics** — name + unit only, live `type=search` filter. Detail pages add EN/TR copy, Safe/Caution/Danger bands, and formatted measurements.
 - **Endpoint explorer** — structured tables for beans, health, env, configprops, caches, and more.
 
-![Endpoint explorer](docs/screenshots/endpoints.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/endpoints-dark.png">
+  <img alt="Endpoint explorer" src="docs/screenshots/endpoints.png">
+</picture>
+
 ![Metrics list](docs/screenshots/metrics.png)
 ![Metric detail](docs/screenshots/metric-detail.png)
 
