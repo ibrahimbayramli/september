@@ -30,6 +30,8 @@ Pick the version that matches your Spring Boot version (on Spring Boot 3, use `0
 
 Default UI: [http://localhost:8080/monitor](http://localhost:8080/monitor)
 
+The dashboard follows the operating system's light or dark preference. Use the theme button in the top bar to switch; the choice is saved in the browser.
+
 ## Gradle
 
 ```kotlin

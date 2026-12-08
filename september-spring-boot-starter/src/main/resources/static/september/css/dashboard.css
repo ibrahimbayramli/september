@@ -1,15 +1,121 @@
+/*
+ * Theme tokens. The light palette is the default; the dark palette applies when the
+ * OS prefers dark (unless the user picked light) or when the user picked dark.
+ * The toggle in the top bar sets data-theme on <html>.
+ * Keep the two dark blocks below in sync.
+ */
 :root {
+	color-scheme: light;
 	--bg: #e8eef2;
+	--bg-top: #dce5ec;
+	--bg-bottom: #e2e9ef;
+	--glow: rgba(15, 106, 92, 0.09);
 	--surface: #f7fafc;
+	--surface-sunken: #f4f8fa;
+	--surface-muted: #eef4f7;
+	--row-hover: #f4f8f6;
+	--topbar-bg: rgba(247, 250, 252, 0.9);
 	--ink: #15202b;
 	--muted: #5a6a7a;
 	--line: #c9d3dc;
 	--accent: #0f6a5c;
+	--accent-hover: #0c5a4e;
 	--accent-soft: #d5ebe6;
+	--accent-soft-hover: #c5e6dd;
+	--accent-line: #b7d5cd;
+	--on-accent: #ffffff;
+	--button-shadow: rgba(15, 106, 92, 0.18);
+	--safe-bg: #edf8f3;
+	--safe-line: #9ecfbf;
+	--safe-ink: #0f6a5c;
+	--caution-bg: #fff8e8;
+	--caution-line: #e0c48a;
+	--caution-ink: #8a5a10;
+	--danger-bg: #fdf1f1;
+	--danger-line: #e2b4b4;
+	--danger-line-strong: #d59a9a;
+	--danger-ink: #a33b3b;
+	--payload-bg: #182029;
+	--payload-ink: #d7e6df;
+	--logo-bg: #e8dfd0;
 	--shadow: 0 8px 24px rgba(21, 32, 43, 0.06);
 	--radius: 12px;
 	--font: "IBM Plex Sans", "Segoe UI", sans-serif;
 	--mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		color-scheme: dark;
+		--bg: #10171d;
+		--bg-top: #0c1217;
+		--bg-bottom: #131b22;
+		--glow: rgba(63, 191, 166, 0.08);
+		--surface: #17212b;
+		--surface-sunken: #121a22;
+		--surface-muted: #1d2833;
+		--row-hover: rgba(255, 255, 255, 0.04);
+		--topbar-bg: rgba(23, 33, 43, 0.88);
+		--ink: #e3ebf1;
+		--muted: #93a3b2;
+		--line: #2b3946;
+		--accent: #3fbfa6;
+		--accent-hover: #5fd1ba;
+		--accent-soft: rgba(63, 191, 166, 0.14);
+		--accent-soft-hover: rgba(63, 191, 166, 0.24);
+		--accent-line: #2f6f62;
+		--on-accent: #06201b;
+		--button-shadow: rgba(0, 0, 0, 0.3);
+		--safe-bg: rgba(63, 191, 166, 0.12);
+		--safe-line: #2f6f62;
+		--safe-ink: #5fd1ba;
+		--caution-bg: rgba(224, 176, 80, 0.12);
+		--caution-line: #6b5426;
+		--caution-ink: #e6b85c;
+		--danger-bg: rgba(226, 110, 110, 0.12);
+		--danger-line: #6e3434;
+		--danger-line-strong: #8a4343;
+		--danger-ink: #f08a8a;
+		--payload-bg: #0b1016;
+		--payload-ink: #d7e6df;
+		--shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+	}
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--bg: #10171d;
+	--bg-top: #0c1217;
+	--bg-bottom: #131b22;
+	--glow: rgba(63, 191, 166, 0.08);
+	--surface: #17212b;
+	--surface-sunken: #121a22;
+	--surface-muted: #1d2833;
+	--row-hover: rgba(255, 255, 255, 0.04);
+	--topbar-bg: rgba(23, 33, 43, 0.88);
+	--ink: #e3ebf1;
+	--muted: #93a3b2;
+	--line: #2b3946;
+	--accent: #3fbfa6;
+	--accent-hover: #5fd1ba;
+	--accent-soft: rgba(63, 191, 166, 0.14);
+	--accent-soft-hover: rgba(63, 191, 166, 0.24);
+	--accent-line: #2f6f62;
+	--on-accent: #06201b;
+	--button-shadow: rgba(0, 0, 0, 0.3);
+	--safe-bg: rgba(63, 191, 166, 0.12);
+	--safe-line: #2f6f62;
+	--safe-ink: #5fd1ba;
+	--caution-bg: rgba(224, 176, 80, 0.12);
+	--caution-line: #6b5426;
+	--caution-ink: #e6b85c;
+	--danger-bg: rgba(226, 110, 110, 0.12);
+	--danger-line: #6e3434;
+	--danger-line-strong: #8a4343;
+	--danger-ink: #f08a8a;
+	--payload-bg: #0b1016;
+	--payload-ink: #d7e6df;
+	--shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 * {
@@ -21,8 +127,8 @@ html, body {
 	padding: 0;
 	min-height: 100%;
 	background:
-		radial-gradient(circle at top left, rgba(15, 106, 92, 0.09), transparent 32%),
-		linear-gradient(180deg, #dce5ec 0%, var(--bg) 42%, #e2e9ef 100%);
+		radial-gradient(circle at top left, var(--glow), transparent 32%),
+		linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 42%, var(--bg-bottom) 100%);
 	color: var(--ink);
 	font-family: var(--font);
 	font-size: 15px;
@@ -45,7 +151,7 @@ a:hover {
 	gap: 1rem;
 	padding: 0.85rem 1.35rem;
 	border-bottom: 1px solid var(--line);
-	background: rgba(247, 250, 252, 0.9);
+	background: var(--topbar-bg);
 	backdrop-filter: blur(10px);
 	position: sticky;
 	top: 0;
@@ -73,7 +179,7 @@ a:hover {
 	border-radius: 0.5rem;
 	display: block;
 	object-fit: cover;
-	background: #e8dfd0;
+	background: var(--logo-bg);
 	border: 1px solid var(--line);
 }
 
@@ -84,7 +190,7 @@ a:hover {
 	height: 1.75rem;
 	border-radius: 0.45rem;
 	background: var(--accent);
-	color: white;
+	color: var(--on-accent);
 	font-size: 0.85rem;
 	line-height: 1;
 }
@@ -107,6 +213,32 @@ a:hover {
 .nav a.is-active,
 .nav a:hover {
 	background: var(--accent-soft);
+	color: var(--accent);
+}
+
+.theme-toggle {
+	appearance: none;
+	-webkit-appearance: none;
+	display: inline-grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	margin-left: 0.25rem;
+	padding: 0;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--muted);
+	font: inherit;
+	font-size: 0.95rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+	background: var(--accent-soft);
+	border-color: var(--accent-line);
 	color: var(--accent);
 }
 
@@ -199,7 +331,7 @@ h1 {
 }
 
 .tile:hover {
-	border-color: #b9d8d0;
+	border-color: var(--accent-line);
 	transform: translateY(-1px);
 	text-decoration: none;
 }
@@ -278,8 +410,8 @@ h1 {
 	overflow: auto;
 	max-height: 58vh;
 	border-radius: 10px;
-	background: #182029;
-	color: #d7e6df;
+	background: var(--payload-bg);
+	color: var(--payload-ink);
 	font-size: 0.82rem;
 	line-height: 1.5;
 	white-space: pre-wrap;
@@ -310,7 +442,7 @@ h1 {
 	border-radius: 9px;
 	padding: 0.55rem 0.95rem;
 	background: var(--accent);
-	color: white;
+	color: var(--on-accent);
 	font: inherit;
 	font-size: 0.88rem;
 	font-weight: 600;
@@ -321,25 +453,25 @@ h1 {
 	justify-content: center;
 	gap: 0.35rem;
 	line-height: 1.2;
-	box-shadow: 0 1px 2px rgba(15, 106, 92, 0.18);
+	box-shadow: 0 1px 2px var(--button-shadow);
 	transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
 }
 
 .button:hover, .search button:hover, .template-actions button:hover {
-	background: #0c5a4e;
+	background: var(--accent-hover);
 	text-decoration: none;
 }
 
 .button.ghost {
 	background: transparent;
 	color: var(--accent);
-	border-color: #b7d5cd;
+	border-color: var(--accent-line);
 	box-shadow: none;
 }
 
 .button.ghost:hover {
 	background: var(--accent-soft);
-	border-color: #9ecfbf;
+	border-color: var(--safe-line);
 }
 
 .result-meta {
@@ -449,7 +581,7 @@ h1 {
 	font-size: 0.8rem;
 	line-height: 1.4;
 	color: var(--ink);
-	background: #f7fafc;
+	background: var(--surface);
 }
 
 .metric-band strong {
@@ -469,30 +601,30 @@ h1 {
 }
 
 .band-safe {
-	border-color: #9ecfbf;
-	background: #edf8f3;
+	border-color: var(--safe-line);
+	background: var(--safe-bg);
 }
 
 .band-safe strong {
-	color: #0f6a5c;
+	color: var(--safe-ink);
 }
 
 .band-caution {
-	border-color: #e0c48a;
-	background: #fff8e8;
+	border-color: var(--caution-line);
+	background: var(--caution-bg);
 }
 
 .band-caution strong {
-	color: #8a5a10;
+	color: var(--caution-ink);
 }
 
 .band-danger {
-	border-color: #e2b4b4;
-	background: #fdf1f1;
+	border-color: var(--danger-line);
+	background: var(--danger-bg);
 }
 
 .band-danger strong {
-	color: #a33b3b;
+	color: var(--danger-ink);
 }
 
 .health-pill {
@@ -507,25 +639,25 @@ h1 {
 }
 
 .health-safe {
-	background: #edf8f3;
-	border-color: #9ecfbf;
-	color: #0f6a5c;
+	background: var(--safe-bg);
+	border-color: var(--safe-line);
+	color: var(--safe-ink);
 }
 
 .health-caution {
-	background: #fff8e8;
-	border-color: #e0c48a;
-	color: #8a5a10;
+	background: var(--caution-bg);
+	border-color: var(--caution-line);
+	color: var(--caution-ink);
 }
 
 .health-danger {
-	background: #fdf1f1;
-	border-color: #e2b4b4;
-	color: #a33b3b;
+	background: var(--danger-bg);
+	border-color: var(--danger-line);
+	color: var(--danger-ink);
 }
 
 .health-info {
-	background: #eef4f7;
+	background: var(--surface-muted);
 	border-color: var(--line);
 	color: var(--muted);
 }
@@ -552,7 +684,7 @@ h1 {
 }
 
 .list-row:hover {
-	background: #f4f8f6;
+	background: var(--row-hover);
 	text-decoration: none;
 }
 
@@ -617,7 +749,7 @@ h1 {
 }
 
 .chip:hover {
-	background: #c5e6dd;
+	background: var(--accent-soft-hover);
 	text-decoration: none;
 }
 
@@ -639,7 +771,7 @@ h1 {
 	padding: 0.75rem 0.9rem;
 	border: 1px solid var(--line);
 	border-radius: 10px;
-	background: #f4f8fa;
+	background: var(--surface-sunken);
 	flex-wrap: wrap;
 }
 
@@ -708,21 +840,21 @@ h1 {
 }
 
 .status-up {
-	border-color: #9ecfbf;
-	background: #edf8f3;
+	border-color: var(--safe-line);
+	background: var(--safe-bg);
 }
 
 .status-up strong {
-	color: #0f6a5c;
+	color: var(--safe-ink);
 }
 
 .status-down, .status-out_of_service {
-	border-color: #e2b4b4;
-	background: #fdf1f1;
+	border-color: var(--danger-line);
+	background: var(--danger-bg);
 }
 
 .status-down strong, .status-out_of_service strong {
-	color: #a33b3b;
+	color: var(--danger-ink);
 }
 
 .table-toolbar {
@@ -734,7 +866,7 @@ h1 {
 	padding: 0.5rem 0.75rem;
 	border: 1px solid var(--line);
 	border-radius: 9px;
-	background: #f4f8fa;
+	background: var(--surface-sunken);
 	font: inherit;
 	font-size: 0.88rem;
 }
@@ -754,7 +886,7 @@ h1 {
 .ui-table thead th {
 	position: sticky;
 	top: 0;
-	background: #eef4f7;
+	background: var(--surface-muted);
 	z-index: 1;
 	text-align: left;
 }
@@ -777,7 +909,7 @@ h1 {
 }
 
 .ui-table tbody tr:hover {
-	background: #f4faf7;
+	background: var(--row-hover);
 }
 
 .kv-list {
@@ -861,15 +993,15 @@ h1 {
 }
 
 .flash-success {
-	background: #edf8f3;
-	border-color: #9ecfbf;
-	color: #0f6a5c;
+	background: var(--safe-bg);
+	border-color: var(--safe-line);
+	color: var(--safe-ink);
 }
 
 .flash-error {
-	background: #fdf1f1;
-	border-color: #e2b4b4;
-	color: #a33b3b;
+	background: var(--danger-bg);
+	border-color: var(--danger-line);
+	color: var(--danger-ink);
 }
 
 .cache-select,
@@ -904,7 +1036,7 @@ h1 {
 	padding: 0.55rem 0.7rem;
 	border: 1px solid var(--line);
 	border-radius: 9px;
-	background: #f4f8fa;
+	background: var(--surface-sunken);
 	font: inherit;
 	font-size: 0.9rem;
 	min-width: min(14rem, 100%);
@@ -985,16 +1117,16 @@ h1 {
 
 .button.danger,
 button.danger {
-	color: #a33b3b;
-	border-color: #e2b4b4;
-	background: #fff;
+	color: var(--danger-ink);
+	border-color: var(--danger-line);
+	background: var(--surface);
 	box-shadow: none;
 }
 
 .button.danger:hover,
 button.danger:hover {
-	background: #fdf1f1;
-	border-color: #d59a9a;
+	background: var(--danger-bg);
+	border-color: var(--danger-line-strong);
 }
 
 .empty {
