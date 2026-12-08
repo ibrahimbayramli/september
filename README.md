@@ -104,8 +104,16 @@ Dangerous endpoints (`shutdown`, `heapdump`, `env` with `show-values: always`) s
   <img alt="Endpoint explorer" src="docs/screenshots/endpoints.png">
 </picture>
 
-![Metrics list](docs/screenshots/metrics.png)
-![Metric detail](docs/screenshots/metric-detail.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/metrics-dark.png">
+  <img alt="Metrics list" src="docs/screenshots/metrics.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/metric-detail-dark.png">
+  <img alt="Metric detail" src="docs/screenshots/metric-detail.png">
+</picture>
+
 
 ## Security notes
 
