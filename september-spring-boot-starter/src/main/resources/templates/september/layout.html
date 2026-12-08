@@ -5,6 +5,19 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1"/>
 	<title th:text="${pageTitle} + ' · ' + ${dashboardTitle}">September</title>
 	<link rel="icon" th:href="${dashboardLogoPath}" type="image/png"/>
+	<script>
+		(function () {
+			try {
+				const theme = localStorage.getItem('september-theme');
+				if (theme === 'light' || theme === 'dark') {
+					document.documentElement.dataset.theme = theme;
+				}
+			}
+			catch (e) {
+				// Storage unavailable: fall back to the OS preference.
+			}
+		})();
+	</script>
 	<link rel="stylesheet" th:href="@{${dashboardCssPath}}"/>
 </head>
 <body>
@@ -22,6 +35,10 @@
 		   th:href="@{|${dashboardBasePath}/cache|}"
 		   th:classappend="${activeNav == 'cache'} ? 'is-active'">Cache</a>
 		<a th:href="${actuatorBasePath}" target="_blank" rel="noopener">Raw Actuator</a>
+		<button type="button" class="theme-toggle" id="theme-toggle"
+				aria-label="Toggle dark theme" title="Toggle dark theme">
+			<span aria-hidden="true">&#9790;</span>
+		</button>
 	</nav>
 </header>
 
@@ -92,11 +109,57 @@
 		});
 	}
 
+	function currentTheme() {
+		const explicit = document.documentElement.dataset.theme;
+		if (explicit === 'light' || explicit === 'dark') {
+			return explicit;
+		}
+		return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+	}
+
+	function syncThemeToggle() {
+		const toggle = document.getElementById('theme-toggle');
+		if (!toggle) {
+			return;
+		}
+		const dark = currentTheme() === 'dark';
+		toggle.setAttribute('aria-pressed', String(dark));
+		toggle.querySelector('span').textContent = dark ? '\u2600' : '\u263E';
+		const label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+		toggle.setAttribute('aria-label', label);
+		toggle.title = label;
+	}
+
+	function bindThemeToggle() {
+		const toggle = document.getElementById('theme-toggle');
+		if (!toggle) {
+			return;
+		}
+		toggle.addEventListener('click', () => {
+			const next = currentTheme() === 'dark' ? 'light' : 'dark';
+			document.documentElement.dataset.theme = next;
+			try {
+				localStorage.setItem('september-theme', next);
+			}
+			catch (e) {
+				// Storage unavailable: the choice lasts for this page only.
+			}
+			syncThemeToggle();
+		});
+		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeToggle);
+		syncThemeToggle();
+	}
+
+	function init() {
+		bindLiveFilters();
+		bindThemeToggle();
+	}
+
 	if (document.readyState === 'loading') {
-		document.addEventListener('DOMContentLoaded', bindLiveFilters);
+		document.addEventListener('DOMContentLoaded', init);
 	}
 	else {
-		bindLiveFilters();
+		init();
 	}
 </script>
 </body>
