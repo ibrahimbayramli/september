@@ -14,15 +14,13 @@ Repository: [github.com/ibrahimbayramli/september](https://github.com/ibrahimbay
 <dependency>
 	<groupId>io.github.ibrahimbayramli</groupId>
 	<artifactId>september-spring-boot-starter</artifactId>
-	<version>0.1.1</version>
+	<version>0.2.0</version>
 </dependency>
 ```
 
 Published artifacts: parent POM `september` and the starter JAR.
 
-> This is the **Spring Boot 3** branch. For Spring Boot 4, see [`main`](https://github.com/ibrahimbayramli/september/tree/main) and use `0.2.0`.
-
-Pick the version that matches your Spring Boot version:
+Pick the version that matches your Spring Boot version (on Spring Boot 3, use `0.1.1`):
 
 | September | Spring Boot | Java | Branch |
 | --- | --- | --- | --- |
@@ -40,7 +38,7 @@ repositories {
 }
 
 dependencies {
-	implementation("io.github.ibrahimbayramli:september-spring-boot-starter:0.1.1")
+	implementation("io.github.ibrahimbayramli:september-spring-boot-starter:0.2.0")
 }
 ```
 
