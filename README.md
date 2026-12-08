@@ -14,13 +14,23 @@ Repository: [github.com/ibrahimbayramli/september](https://github.com/ibrahimbay
 <dependency>
 	<groupId>io.github.ibrahimbayramli</groupId>
 	<artifactId>september-spring-boot-starter</artifactId>
-	<version>0.1.0</version>
+	<version>0.1.1</version>
 </dependency>
 ```
 
 Published artifacts: parent POM `september` and the starter JAR.
 
-Target stack: **Java 21+**, **Spring Boot 4.1.x**. Default UI: [http://localhost:8080/monitor](http://localhost:8080/monitor)
+> This is the **Spring Boot 3** branch. For Spring Boot 4, see [`main`](https://github.com/ibrahimbayramli/september/tree/main) and use `0.2.0`.
+
+Pick the version that matches your Spring Boot version:
+
+| September | Spring Boot | Java | Branch |
+| --- | --- | --- | --- |
+| 0.2.x | 4.x | 17+ | `main` |
+| 0.1.1+ | 3.5.x | 17+ | `boot3` |
+| 0.1.0 | 4.x | 21+ | — |
+
+Default UI: [http://localhost:8080/monitor](http://localhost:8080/monitor)
 
 ## Gradle
 
@@ -30,7 +40,7 @@ repositories {
 }
 
 dependencies {
-	implementation("io.github.ibrahimbayramli:september-spring-boot-starter:0.1.0")
+	implementation("io.github.ibrahimbayramli:september-spring-boot-starter:0.1.1")
 }
 ```
 

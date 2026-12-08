@@ -3,7 +3,7 @@ package io.github.ibrahimbayramli.dashboard.web;
 import org.springframework.core.env.StandardEnvironment;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.databind.json.JsonMapper;
 import io.github.ibrahimbayramli.dashboard.autoconfigure.DashboardProperties;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -56,12 +56,12 @@ class PayloadUiMapperTest {
 		StructuredView view = mapper.map("configprops/catalog", payload);
 
 		assertThat(view.tables()).hasSize(1);
-		StructuredView.DataTable table = view.tables().getFirst();
+		StructuredView.DataTable table = view.tables().get(0);
 		assertThat(table.columns()).containsExactly("Property", "Value", "Origin");
 		assertThat(table.rows()).hasSize(2);
-		assertThat(table.rows().getFirst().cells().get(0)).isEqualTo("series[0].code");
-		assertThat(table.rows().getFirst().cells().get(1)).isEqualTo("TP.DK.USD.A.YTL");
-		assertThat(table.rows().getFirst().cells().get(2))
+		assertThat(table.rows().get(0).cells().get(0)).isEqualTo("series[0].code");
+		assertThat(table.rows().get(0).cells().get(1)).isEqualTo("TP.DK.USD.A.YTL");
+		assertThat(table.rows().get(0).cells().get(2))
 				.isEqualTo("series-catalog.yaml:7:13 ← application.yaml:40:13");
 		assertThat(table.rows().get(1).cells().get(0)).isEqualTo("series[0].keywords[0]");
 		assertThat(view.keyValues()).isNotEmpty();
@@ -88,10 +88,10 @@ class PayloadUiMapperTest {
 		StructuredView view = mapper.map("env", payload);
 
 		assertThat(view.tables()).hasSize(1);
-		StructuredView.DataTable table = view.tables().getFirst();
+		StructuredView.DataTable table = view.tables().get(0);
 		assertThat(table.columns()).containsExactly("Source", "Count");
-		assertThat(table.rows().getFirst().cells()).containsExactly("application.yaml", "1");
+		assertThat(table.rows().get(0).cells()).containsExactly("application.yaml", "1");
 		assertThat(table.rows().get(1).cells()).containsExactly("systemProperties", "2");
-		assertThat(view.keyValues().getFirst().items().getFirst().value()).isEqualTo("(none)");
+		assertThat(view.keyValues().get(0).items().get(0).value()).isEqualTo("(none)");
 	}
 }
