@@ -32,6 +32,8 @@ Pick the version that matches your Spring Boot version:
 
 Default UI: [http://localhost:8080/monitor](http://localhost:8080/monitor)
 
+The dashboard follows the operating system's light or dark preference. Use the theme button in the top bar to switch; the choice is saved in the browser.
+
 ## Gradle
 
 ```kotlin
@@ -99,7 +101,11 @@ Dangerous endpoints (`shutdown`, `heapdump`, `env` with `show-values: always`) s
 - **Metrics** — name + unit only, live `type=search` filter. Detail pages add EN/TR copy, Safe/Caution/Danger bands, and formatted measurements.
 - **Endpoint explorer** — structured tables for beans, health, env, configprops, caches, and more.
 
-![Endpoint explorer](docs/screenshots/endpoints.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/endpoints-dark.png">
+  <img alt="Endpoint explorer" src="docs/screenshots/endpoints.png">
+</picture>
+
 ![Metrics list](docs/screenshots/metrics.png)
 ![Metric detail](docs/screenshots/metric-detail.png)
 
