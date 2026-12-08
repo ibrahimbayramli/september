@@ -3,7 +3,7 @@ package io.github.ibrahimbayramli.dashboard.web;
 import org.springframework.core.env.StandardEnvironment;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import tools.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.databind.json.JsonMapper;
 import io.github.ibrahimbayramli.dashboard.autoconfigure.DashboardProperties;
 
 import static org.assertj.core.api.Assertions.assertThat;

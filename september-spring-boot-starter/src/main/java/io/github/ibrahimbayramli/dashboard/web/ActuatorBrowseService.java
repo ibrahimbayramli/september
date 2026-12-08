@@ -8,7 +8,7 @@ import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Statistic;
 import io.micrometer.core.instrument.Tag;
 import io.micrometer.core.instrument.search.Search;
-import org.springframework.boot.web.server.context.WebServerApplicationContext;
+import org.springframework.boot.web.context.WebServerApplicationContext;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.env.Environment;
 import org.springframework.http.MediaType;
@@ -16,9 +16,9 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.server.ResponseStatusException;
-import tools.jackson.core.JacksonException;
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.core.JacksonException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.json.JsonMapper;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -73,7 +73,7 @@ public class ActuatorBrowseService {
 			for (Map.Entry<String, JsonNode> entry : links.properties()) {
 				String name = entry.getKey();
 				JsonNode link = entry.getValue();
-				String href = link.path("href").asString("");
+				String href = link.path("href").asText("");
 				boolean templated = link.path("templated").asBoolean(false);
 				String actuatorPath = toActuatorPath(href);
 				String relative = stripActuatorPrefix(actuatorPath);
@@ -365,7 +365,7 @@ public class ActuatorBrowseService {
 				if (link.path("templated").asBoolean(false)) {
 					continue;
 				}
-				String actuatorPath = toActuatorPath(link.path("href").asString(""));
+				String actuatorPath = toActuatorPath(link.path("href").asText(""));
 				String relative = stripActuatorPrefix(actuatorPath);
 				children.add(new ChildLink(entry.getKey(), monitorPath(relative), actuatorPath));
 			}
@@ -383,7 +383,7 @@ public class ActuatorBrowseService {
 		}
 		List<ChildLink> children = new ArrayList<>();
 		for (JsonNode nameNode : names) {
-			String name = nameNode.asString();
+			String name = nameNode.asText();
 			if (!StringUtils.hasText(name)) {
 				continue;
 			}
@@ -452,8 +452,8 @@ public class ActuatorBrowseService {
 			for (Map.Entry<String, JsonNode> bean : beans.properties()) {
 				prefixes.add(bean.getKey());
 				JsonNode prefix = bean.getValue().path("prefix");
-				if (prefix.isString() && StringUtils.hasText(prefix.asString())) {
-					prefixes.add(prefix.asString());
+				if (prefix.isTextual() && StringUtils.hasText(prefix.asText())) {
+					prefixes.add(prefix.asText());
 				}
 			}
 		}

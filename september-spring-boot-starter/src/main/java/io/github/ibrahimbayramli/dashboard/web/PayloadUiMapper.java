@@ -3,9 +3,9 @@ package io.github.ibrahimbayramli.dashboard.web;
 import io.github.ibrahimbayramli.dashboard.autoconfigure.DashboardProperties;
 import io.github.ibrahimbayramli.dashboard.metrics.MetricValueFormatter;
 import org.springframework.util.StringUtils;
-import tools.jackson.core.JacksonException;
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.core.JacksonException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.json.JsonMapper;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -68,10 +68,10 @@ public class PayloadUiMapper {
 				JsonNode value = bean.getValue();
 				rows.add(new StructuredView.DataRow(List.of(
 						bean.getKey(),
-						shortenType(value.path("type").asString("")),
-						value.path("scope").asString(""),
+						shortenType(value.path("type").asText("")),
+						value.path("scope").asText(""),
 						String.valueOf(value.path("dependencies").size()),
-						shortenResource(value.path("resource").asString(""))
+						shortenResource(value.path("resource").asText(""))
 				), null));
 			}
 		}
@@ -89,14 +89,14 @@ public class PayloadUiMapper {
 	}
 
 	private StructuredView mapHealth(JsonNode root) {
-		String status = root.path("status").asString("UNKNOWN");
+		String status = root.path("status").asText("UNKNOWN");
 		List<StructuredView.DataRow> rows = new ArrayList<>();
 		JsonNode components = root.path("components");
 		for (Map.Entry<String, JsonNode> component : properties(components)) {
 			JsonNode value = component.getValue();
 			rows.add(new StructuredView.DataRow(List.of(
 					component.getKey(),
-					value.path("status").asString(""),
+					value.path("status").asText(""),
 					summarizeDetails(value.path("details"))
 			), paths.view("health/" + component.getKey())));
 		}
@@ -142,8 +142,8 @@ public class PayloadUiMapper {
 			JsonNode value = logger.getValue();
 			rows.add(new StructuredView.DataRow(List.of(
 					logger.getKey(),
-					value.path("configuredLevel").asString("-"),
-					value.path("effectiveLevel").asString("-")
+					value.path("configuredLevel").asText("-"),
+					value.path("effectiveLevel").asText("-")
 			), paths.view("loggers/" + logger.getKey())));
 		}
 		rows.sort(Comparator.comparing(row -> row.cells().get(0)));
@@ -168,23 +168,23 @@ public class PayloadUiMapper {
 
 	private StructuredView mapMetrics(JsonNode root, String relativePath) {
 		if (relativePath.contains("/")) {
-			String baseUnit = root.path("baseUnit").isString() ? root.path("baseUnit").asString("") : null;
+			String baseUnit = root.path("baseUnit").isTextual() ? root.path("baseUnit").asText("") : null;
 			List<StructuredView.DataRow> measurements = new ArrayList<>();
 			for (JsonNode sample : root.path("measurements")) {
 				double value = sample.path("value").asDouble(Double.NaN);
 				String display = Double.isNaN(value)
-						? sample.path("value").asString("")
+						? sample.path("value").asText("")
 						: MetricValueFormatter.format(value, baseUnit);
 				measurements.add(new StructuredView.DataRow(List.of(
-						sample.path("statistic").asString(""),
+						sample.path("statistic").asText(""),
 						display,
-						sample.path("value").asString("")
+						sample.path("value").asText("")
 				), null));
 			}
 			List<StructuredView.KeyValue> meta = new ArrayList<>();
-			meta.add(new StructuredView.KeyValue("name", root.path("name").asString("")));
-			if (root.path("description").isString()) {
-				meta.add(new StructuredView.KeyValue("description", root.path("description").asString("")));
+			meta.add(new StructuredView.KeyValue("name", root.path("name").asText("")));
+			if (root.path("description").isTextual()) {
+				meta.add(new StructuredView.KeyValue("description", root.path("description").asText("")));
 			}
 			meta.add(new StructuredView.KeyValue("unit", MetricValueFormatter.unitLabel(baseUnit)));
 			List<StructuredView.DataTable> tables = new ArrayList<>();
@@ -199,7 +199,7 @@ public class PayloadUiMapper {
 			List<StructuredView.DataRow> tags = new ArrayList<>();
 			for (JsonNode tag : root.path("availableTags")) {
 				tags.add(new StructuredView.DataRow(List.of(
-						tag.path("tag").asString(""),
+						tag.path("tag").asText(""),
 						joinArray(tag.path("values"))
 				), null));
 			}
@@ -219,7 +219,7 @@ public class PayloadUiMapper {
 		}
 		List<StructuredView.DataRow> rows = new ArrayList<>();
 		for (JsonNode name : root.path("names")) {
-			String metric = name.asString();
+			String metric = name.asText();
 			rows.add(new StructuredView.DataRow(
 					List.of(metric),
 					paths.view("metrics/" + metric)));
@@ -246,7 +246,7 @@ public class PayloadUiMapper {
 		}
 		List<StructuredView.DataRow> rows = new ArrayList<>();
 		for (JsonNode source : root.path("propertySources")) {
-			String name = source.path("name").asString("");
+			String name = source.path("name").asText("");
 			int count = source.path("properties").size();
 			rows.add(new StructuredView.DataRow(List.of(
 					shortenPropertySource(name),
@@ -300,10 +300,10 @@ public class PayloadUiMapper {
 					JsonNode value = bean.getValue();
 					rows.add(new StructuredView.DataRow(List.of(
 							bean.getKey(),
-							value.path("prefix").asString("-"),
+							value.path("prefix").asText("-"),
 							context.getKey()
-					), paths.view("configprops/" + (value.path("prefix").isString()
-							? value.path("prefix").asString(bean.getKey())
+					), paths.view("configprops/" + (value.path("prefix").isTextual()
+							? value.path("prefix").asText(bean.getKey())
 							: bean.getKey()))));
 				}
 			}
@@ -351,7 +351,7 @@ public class PayloadUiMapper {
 		for (Map.Entry<String, JsonNode> context : properties(root.path("contexts"))) {
 			for (Map.Entry<String, JsonNode> bean : properties(context.getValue().path("beans"))) {
 				JsonNode beanNode = bean.getValue();
-				String prefix = beanNode.path("prefix").asString(bean.getKey());
+				String prefix = beanNode.path("prefix").asText(bean.getKey());
 				meta.add(new StructuredView.KeyValue(
 						prefix,
 						shortenType(bean.getKey()) + " · " + context.getKey()));
@@ -376,7 +376,7 @@ public class PayloadUiMapper {
 			return;
 		}
 		if (isValueDescriptor(node)) {
-			String origin = shortenOrigin(node.path("origin").asString(""));
+			String origin = shortenOrigin(node.path("origin").asText(""));
 			String parents = joinOrigins(node.path("originParents"));
 			if (StringUtils.hasText(parents)) {
 				origin = StringUtils.hasText(origin) && !"-".equals(origin)
@@ -429,7 +429,7 @@ public class PayloadUiMapper {
 		}
 		StringJoiner joiner = new StringJoiner(" · ");
 		for (JsonNode origin : origins) {
-			String shortened = shortenOrigin(origin.asString(""));
+			String shortened = shortenOrigin(origin.asText(""));
 			if (StringUtils.hasText(shortened) && !"-".equals(shortened)) {
 				joiner.add(shortened);
 			}
@@ -460,7 +460,7 @@ public class PayloadUiMapper {
 					rows.add(new StructuredView.DataRow(List.of(
 							cache.getKey(),
 							manager.getKey(),
-							shortenType(cache.getValue().path("target").asString("-"))
+							shortenType(cache.getValue().path("target").asText("-"))
 					), cacheHref(cache.getKey())));
 				}
 			}
@@ -493,9 +493,9 @@ public class PayloadUiMapper {
 		List<StructuredView.DataRow> rows = new ArrayList<>();
 		for (JsonNode thread : root.path("threads")) {
 			rows.add(new StructuredView.DataRow(List.of(
-					thread.path("threadId").asString(""),
-					thread.path("threadName").asString(""),
-					thread.path("threadState").asString("")
+					thread.path("threadId").asText(""),
+					thread.path("threadName").asText(""),
+					thread.path("threadState").asText("")
 			), null));
 		}
 		return new StructuredView(
@@ -520,8 +520,8 @@ public class PayloadUiMapper {
 			List<StructuredView.DataRow> rows = new ArrayList<>();
 			for (JsonNode task : tasks) {
 				rows.add(new StructuredView.DataRow(List.of(
-						task.path("runnable").path("target").asString(asDisplay(task.path("runnable"))),
-						task.path("expression").asString(task.path("interval").asString("-"))
+						task.path("runnable").path("target").asText(asDisplay(task.path("runnable"))),
+						task.path("expression").asText(task.path("interval").asText("-"))
 				), null));
 			}
 			tables.add(StructuredView.DataTable.of(
@@ -550,15 +550,15 @@ public class PayloadUiMapper {
 			for (Map.Entry<String, JsonNode> servlet : properties(dispatcherServlets)) {
 				for (JsonNode mapping : servlet.getValue()) {
 					JsonNode details = mapping.path("details").path("handlerMethod");
-					String handler = details.path("className").asString("");
+					String handler = details.path("className").asText("");
 					if (StringUtils.hasText(handler)) {
-						handler = shortenType(handler) + "#" + details.path("name").asString("");
+						handler = shortenType(handler) + "#" + details.path("name").asText("");
 					}
 					else {
-						handler = mapping.path("handler").asString("");
+						handler = mapping.path("handler").asText("");
 					}
 					rows.add(new StructuredView.DataRow(List.of(
-							mapping.path("predicate").asString(""),
+							mapping.path("predicate").asText(""),
 							handler,
 							servlet.getKey()
 					), null));
@@ -586,7 +586,7 @@ public class PayloadUiMapper {
 			if (unconditional.isArray() && !unconditional.isEmpty()) {
 				List<StructuredView.DataRow> rows = new ArrayList<>();
 				for (JsonNode item : unconditional) {
-					rows.add(new StructuredView.DataRow(List.of(shortenType(item.asString(""))), null));
+					rows.add(new StructuredView.DataRow(List.of(shortenType(item.asText(""))), null));
 				}
 				tables.add(StructuredView.DataTable.of(
 						"Unconditional classes",
@@ -625,7 +625,7 @@ public class PayloadUiMapper {
 		for (Map.Entry<String, JsonNode> link : properties(root.path("_links"))) {
 			rows.add(new StructuredView.DataRow(List.of(
 					link.getKey(),
-					link.getValue().path("href").asString(""),
+					link.getValue().path("href").asText(""),
 					String.valueOf(link.getValue().path("templated").asBoolean(false))
 			), null));
 		}
@@ -699,11 +699,11 @@ public class PayloadUiMapper {
 		if (node == null || node.isNull() || node.isMissingNode()) {
 			return "-";
 		}
-		if (node.isString()) {
-			return node.asString();
+		if (node.isTextual()) {
+			return node.asText();
 		}
 		if (node.isNumber() || node.isBoolean()) {
-			return node.asString();
+			return node.asText();
 		}
 		try {
 			return jsonMapper.writerWithDefaultPrettyPrinter().writeValueAsString(node);
