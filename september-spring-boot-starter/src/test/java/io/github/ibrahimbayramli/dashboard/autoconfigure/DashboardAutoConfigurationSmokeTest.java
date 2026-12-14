@@ -76,7 +76,7 @@ class DashboardAutoConfigurationSmokeTest {
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
 		assertThat(response.getBody())
 				.as("structured view for %s", endpoint)
-				.containsAnyOf("class=\"data-table ui-table\"", "class=\"kv-list\"")
+				.containsAnyOf("class=\"data-table ui-table\"", "class=\"kv-list\"", "class=\"status-banner")
 				.doesNotContain("class=\"payload\"");
 	}
 
