@@ -23,13 +23,21 @@ public class DashboardPaths {
 		return properties.getBasePath();
 	}
 
+	/**
+	 * Base path for building child paths: empty when the dashboard is mounted at the root.
+	 */
+	public String basePathPrefix() {
+		String basePath = basePath();
+		return "/".equals(basePath) ? "" : basePath;
+	}
+
 	public String actuatorBasePath() {
 		return DashboardProperties.normalizeBasePath(
 				environment.getProperty("management.endpoints.web.base-path", "/actuator"));
 	}
 
 	public String viewRoot() {
-		return basePath() + "/view";
+		return basePathPrefix() + "/view";
 	}
 
 	public String view(String relativePath) {
@@ -45,7 +53,7 @@ public class DashboardPaths {
 	}
 
 	public String metrics() {
-		return basePath() + "/metrics";
+		return basePathPrefix() + "/metrics";
 	}
 
 	public String metric(String name) {
@@ -53,7 +61,7 @@ public class DashboardPaths {
 	}
 
 	public String cache() {
-		return basePath() + "/cache";
+		return basePathPrefix() + "/cache";
 	}
 
 	public String cache(String name) {
@@ -61,7 +69,7 @@ public class DashboardPaths {
 	}
 
 	public String lookup() {
-		return basePath() + "/lookup";
+		return basePathPrefix() + "/lookup";
 	}
 
 	public static String trimSlashes(String value) {

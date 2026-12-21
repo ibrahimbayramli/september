@@ -4,7 +4,7 @@
 	<meta charset="UTF-8"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1"/>
 	<title th:text="${pageTitle} + ' · ' + ${dashboardTitle}">September</title>
-	<link rel="icon" th:href="${dashboardLogoPath}" type="image/png"/>
+	<link rel="icon" th:href="@{${dashboardLogoPath}}" type="image/png"/>
 	<script>
 		(function () {
 			try {
@@ -22,19 +22,19 @@
 </head>
 <body>
 <header class="topbar">
-	<a class="brand" th:href="@{${dashboardBasePath}}">
-		<img class="brand-logo" th:src="${dashboardLogoPath}" alt="September" width="36" height="36"/>
+	<a class="brand" th:href="@{${dashboardHomePath}}">
+		<img class="brand-logo" th:src="@{${dashboardLogoPath}}" alt="September" width="36" height="36"/>
 		<span class="brand-text" th:text="${dashboardTitle}">September</span>
 	</a>
 	<nav class="nav">
-		<a th:href="@{${dashboardBasePath}}"
+		<a th:href="@{${dashboardHomePath}}"
 		   th:classappend="${activeNav == 'endpoints'} ? 'is-active'">Endpoints</a>
 		<a th:href="@{|${dashboardBasePath}/metrics|}"
 		   th:classappend="${activeNav == 'metrics'} ? 'is-active'">Metrics</a>
 		<a th:if="${cacheAdminEnabled}"
 		   th:href="@{|${dashboardBasePath}/cache|}"
 		   th:classappend="${activeNav == 'cache'} ? 'is-active'">Cache</a>
-		<a th:href="${actuatorBasePath}" target="_blank" rel="noopener">Raw Actuator</a>
+		<a th:href="@{${actuatorBasePath}}" target="_blank" rel="noopener">Raw Actuator</a>
 		<button type="button" class="theme-toggle" id="theme-toggle"
 				aria-label="Toggle dark theme" title="Toggle dark theme">
 			<span aria-hidden="true">&#9790;</span>
