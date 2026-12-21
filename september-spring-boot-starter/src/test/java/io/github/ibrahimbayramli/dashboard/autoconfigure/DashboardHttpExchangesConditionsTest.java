@@ -10,6 +10,11 @@ import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.servlet.actuate.web.exchanges.HttpExchangesFilter;
 import org.springframework.boot.servlet.autoconfigure.actuate.web.exchanges.ServletHttpExchangesAutoConfiguration;
 import org.springframework.boot.test.context.runner.WebApplicationContextRunner;
+import org.springframework.cache.CacheManager;
+import org.springframework.cache.caffeine.CaffeineCacheManager;
+import org.springframework.mock.web.MockFilterChain;
+import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.mock.web.MockHttpServletResponse;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -29,6 +34,41 @@ class DashboardHttpExchangesConditionsTest {
 				.run(context -> {
 					assertThat(context).doesNotHaveBean(DashboardHttpExchangesFilter.class);
 					assertThat(context).doesNotHaveBean(HttpExchangesFilter.class);
+				});
+	}
+
+	@Test
+	void recordsHostCachePathWhenCacheAdminIsEnabledButNotRegistered() {
+		contextRunner
+				.withBean(HttpExchangeRepository.class, InMemoryHttpExchangeRepository::new)
+				.withPropertyValues(
+						"september.dashboard.base-path=/",
+						"september.dashboard.cache-admin-enabled=true")
+				.run(context -> {
+					HttpExchangeRepository repository = context.getBean(HttpExchangeRepository.class);
+					context.getBean(DashboardHttpExchangesFilter.class).doFilter(
+							new MockHttpServletRequest("GET", "/cache"),
+							new MockHttpServletResponse(),
+							new MockFilterChain());
+					assertThat(repository.findAll()).hasSize(1);
+				});
+	}
+
+	@Test
+	void excludesCachePathWhenCacheAdminIsRegistered() {
+		contextRunner
+				.withBean(HttpExchangeRepository.class, InMemoryHttpExchangeRepository::new)
+				.withBean(CacheManager.class, CaffeineCacheManager::new)
+				.withPropertyValues(
+						"september.dashboard.base-path=/",
+						"september.dashboard.cache-admin-enabled=true")
+				.run(context -> {
+					HttpExchangeRepository repository = context.getBean(HttpExchangeRepository.class);
+					context.getBean(DashboardHttpExchangesFilter.class).doFilter(
+							new MockHttpServletRequest("GET", "/cache"),
+							new MockHttpServletResponse(),
+							new MockFilterChain());
+					assertThat(repository.findAll()).isEmpty();
 				});
 	}
 

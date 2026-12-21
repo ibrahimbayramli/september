@@ -71,6 +71,8 @@ public class DashboardHttpExchangesFilter extends HttpExchangesFilter {
 		if (!"/".equals(basePath)) {
 			return path.equals(basePath) || path.startsWith(basePath + "/");
 		}
+		// Mounted at the root, the dashboard shares its prefix with the host application, so routes are
+		// listed one by one. Keep in sync with DashboardController and CacheAdminController.
 		boolean coreDashboardRoute = "/".equals(path)
 				|| "/view".equals(path)
 				|| path.startsWith("/view/")
