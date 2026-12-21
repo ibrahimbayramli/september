@@ -26,9 +26,14 @@ public class DashboardModelAdvice {
 		return properties.getLogoPath();
 	}
 
+	@ModelAttribute("dashboardHomePath")
+	public String dashboardHomePath() {
+		return paths.basePath();
+	}
+
 	@ModelAttribute("dashboardBasePath")
 	public String dashboardBasePath() {
-		return paths.basePath();
+		return paths.basePathPrefix();
 	}
 
 	@ModelAttribute("actuatorBasePath")

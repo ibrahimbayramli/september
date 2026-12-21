@@ -10,6 +10,7 @@ import io.github.ibrahimbayramli.dashboard.web.DashboardModelAdvice;
 import io.github.ibrahimbayramli.dashboard.web.DashboardPaths;
 import io.github.ibrahimbayramli.dashboard.web.LocalhostOnlyInterceptor;
 import io.github.ibrahimbayramli.dashboard.web.PayloadUiMapper;
+import org.springframework.beans.factory.ListableBeanFactory;
 import org.springframework.boot.actuate.autoconfigure.web.exchanges.HttpExchangesProperties;
 import org.springframework.boot.actuate.web.exchanges.HttpExchangeRepository;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
@@ -94,12 +95,14 @@ public class DashboardAutoConfiguration {
 				HttpExchangeRepository repository,
 				HttpExchangesProperties httpExchangesProperties,
 				DashboardPaths paths,
-				DashboardProperties dashboardProperties) {
+				ListableBeanFactory beanFactory) {
+			boolean cacheAdminRegistered =
+					beanFactory.getBeanNamesForType(CacheAdminController.class, true, false).length > 0;
 			return new DashboardHttpExchangesFilter(
 					repository,
 					httpExchangesProperties.getRecording().getInclude(),
 					paths,
-					dashboardProperties.isCacheAdminEnabled());
+					cacheAdminRegistered);
 		}
 	}
 }

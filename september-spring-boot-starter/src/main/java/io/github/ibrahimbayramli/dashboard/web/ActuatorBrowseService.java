@@ -16,6 +16,7 @@ import org.springframework.http.MediaType;
 import org.springframework.util.StringUtils;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import org.springframework.web.context.WebApplicationContext;
 import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
@@ -506,7 +507,15 @@ public class ActuatorBrowseService {
 	}
 
 	private String localBaseUrl() {
-		return "http://127.0.0.1:" + resolveServerPort();
+		return "http://127.0.0.1:" + resolveServerPort() + contextPath();
+	}
+
+	private String contextPath() {
+		if (applicationContext instanceof WebApplicationContext webContext
+				&& webContext.getServletContext() != null) {
+			return webContext.getServletContext().getContextPath();
+		}
+		return "";
 	}
 
 	private int resolveServerPort() {

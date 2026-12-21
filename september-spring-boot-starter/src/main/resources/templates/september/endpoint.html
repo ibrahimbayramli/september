@@ -9,7 +9,7 @@
 	<header class="page-header">
 		<div>
 			<p class="eyebrow">
-				<a th:href="@{${dashboardBasePath}}">Endpoints</a>
+				<a th:href="@{${dashboardHomePath}}">Endpoints</a>
 				<span aria-hidden="true"> / </span>
 				<span th:text="${view.title()}">health</span>
 			</p>
@@ -81,7 +81,7 @@
 					<tr th:each="row : ${table.rows()}">
 						<td th:each="cell, iter : ${row.cells()}" th:title="${cell}">
 							<a class="cell-text" th:if="${row.href() != null and iter.first}"
-							   th:href="${row.href()}"
+							   th:href="@{${row.href()}}"
 							   th:text="${cell}">value</a>
 							<span class="cell-text" th:unless="${row.href() != null and iter.first}"
 								  th:text="${cell}">value</span>
@@ -101,7 +101,7 @@
 		</div>
 		<div class="list-panel">
 			<a class="list-row" th:each="child : ${view.children()}"
-			   th:href="${child.monitorPath()}">
+			   th:href="@{${child.monitorPath()}}">
 				<span th:text="${child.label()}">diskSpace</span>
 				<code class="muted" th:text="${child.actuatorPath()}">/actuator/health/diskSpace</code>
 			</a>

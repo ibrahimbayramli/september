@@ -33,7 +33,7 @@
 		</div>
 		<div class="grid">
 			<a class="tile" th:each="link : ${links}" th:if="${!link.templated()}"
-			   th:href="${link.monitorPath()}">
+			   th:href="@{${link.monitorPath()}}">
 				<div class="tile-top">
 					<strong th:text="${link.name()}">health</strong>
 					<span class="pill" th:text="${link.name() == 'self'} ? 'root' : 'GET'">GET</span>
