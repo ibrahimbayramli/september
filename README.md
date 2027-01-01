@@ -79,7 +79,7 @@ management:
       default: unrestricted
     web:
       exposure:
-        include: health,info,metrics,env,configprops,beans,caches,mappings,httpexchanges
+        include: health,info,metrics,env,configprops,beans,caches,mappings,httpexchanges,startup
   endpoint:
     loggers:
       enabled: false
@@ -92,6 +92,8 @@ management:
 ```
 
 HTTP exchange recording requires an `HttpExchangeRepository` bean. Spring Boot provides `InMemoryHttpExchangeRepository` for development, which stores the last 100 exchanges by default. The dashboard's own requests (its pages, static files and internal Actuator calls) are not recorded, so they do not use up that capacity. If your application defines its own `HttpExchangesFilter` bean, this exclusion is turned off.
+
+The `startup` view is available only when the application records its startup steps with a `BufferingApplicationStartup`, set through `SpringApplication.setApplicationStartup(...)`. The dashboard reads the recorded steps with a GET request, which does not clear them.
 
 Dangerous endpoints (`shutdown`, `heapdump`, `env` with `show-values: always`) stay a host responsibility. Do not expose the dashboard unauthenticated in production.
 
