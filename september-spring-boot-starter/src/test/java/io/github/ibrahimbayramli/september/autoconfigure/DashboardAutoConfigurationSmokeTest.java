@@ -9,11 +9,15 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.metrics.buffering.BufferingApplicationStartup;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationContextInitializer;
+import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.test.context.ContextConfiguration;
 import org.springframework.web.client.RestClient;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -31,6 +35,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 				"info.app.name=september-test"
 		}
 )
+@ContextConfiguration(initializers = DashboardAutoConfigurationSmokeTest.BufferingStartupInitializer.class)
 class DashboardAutoConfigurationSmokeTest {
 
 	@Autowired
@@ -80,7 +85,34 @@ class DashboardAutoConfigurationSmokeTest {
 				.doesNotContain("class=\"payload\"");
 	}
 
+	@Test
+	void rendersStartupStepsWhenStartupIsBuffered() {
+		ResponseEntity<String> response = RestClient.create()
+				.get()
+				.uri("http://127.0.0.1:" + port + "/monitor/view/startup")
+				.retrieve()
+				.toEntity(String.class);
+
+		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+		assertThat(response.getBody())
+				.contains("Slowest startup steps")
+				.contains("class=\"data-table ui-table\"");
+	}
+
 	private static Stream<String> endpointNames() {
 		return PayloadUiMapper.supportedEndpoints().stream();
+	}
+
+	/**
+	 * Records startup steps for this test context only. The {@code startup} endpoint is
+	 * registered only when the context uses a {@link BufferingApplicationStartup}.
+	 */
+	static class BufferingStartupInitializer
+			implements ApplicationContextInitializer<ConfigurableApplicationContext> {
+
+		@Override
+		public void initialize(ConfigurableApplicationContext applicationContext) {
+			applicationContext.setApplicationStartup(new BufferingApplicationStartup(2048));
+		}
 	}
 }

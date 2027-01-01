@@ -259,4 +259,228 @@ class PayloadUiMapperTest {
 				"-",
 				"2026-12-14T14:19:22.123Z");
 	}
+
+	@Test
+	void mapsStartupStepsToTableSortedBySlowestFirst() {
+		String payload = """
+				{
+				  "springBootVersion": "4.1.1",
+				  "timeline": {
+				    "startTime": "2026-12-26T10:00:00.000Z",
+				    "events": [
+				      {
+				        "startTime": "2026-12-26T10:00:00.100Z",
+				        "endTime": "2026-12-26T10:00:00.112Z",
+				        "duration": "PT0.012S",
+				        "startupStep": {
+				          "name": "spring.beans.instantiate",
+				          "id": 2,
+				          "parentId": 1,
+				          "tags": [
+				            { "key": "beanName", "value": "homeController" }
+				          ]
+				        }
+				      },
+				      {
+				        "startTime": "2026-12-26T10:00:00.200Z",
+				        "endTime": "2026-12-26T10:00:01.700Z",
+				        "duration": "PT1.5S",
+				        "startupStep": {
+				          "name": "spring.context.config-classes.parse",
+				          "id": 3,
+				          "tags": []
+				        }
+				      },
+				      {
+				        "startTime": "2026-12-26T10:00:00.000Z",
+				        "endTime": "2026-12-26T10:00:00.250Z",
+				        "duration": "PT0.25S",
+				        "startupStep": {
+				          "name": "spring.boot.application.starting",
+				          "id": 1,
+				          "tags": [
+				            { "key": "mainApplicationClass", "value": "com.example.StartupApplication" }
+				          ]
+				        }
+				      }
+				    ]
+				  }
+				}
+				""";
+
+		StructuredView view = mapper.map("startup", payload);
+
+		assertThat(view.tables()).hasSize(1);
+		StructuredView.DataTable table = view.tables().get(0);
+		assertThat(table.title()).isEqualTo("Slowest startup steps (3)");
+		assertThat(table.columns()).containsExactly("Step", "Duration", "ID", "Parent ID", "Details");
+		assertThat(table.rows()).hasSize(3);
+		assertThat(table.rows().get(0).cells()).containsExactly(
+				"spring.context.config-classes.parse",
+				"1.50 s",
+				"3",
+				"-",
+				"-");
+		assertThat(table.rows().get(1).cells()).containsExactly(
+				"spring.boot.application.starting",
+				"250 ms",
+				"1",
+				"-",
+				"mainApplicationClass=com.example.StartupApplication");
+		assertThat(table.rows().get(2).cells()).containsExactly(
+				"spring.beans.instantiate",
+				"12 ms",
+				"2",
+				"1",
+				"beanName=homeController");
+	}
+
+	@Test
+	void mapsAllStartupStepsSortedSlowestFirstWithoutLimit() {
+		StringBuilder events = new StringBuilder();
+		for (int i = 0; i < 25; i++) {
+			if (i > 0) {
+				events.append(',');
+			}
+			events.append("{\"duration\":\"PT").append(i + 1).append("S\",")
+					.append("\"startupStep\":{\"name\":\"step-").append(i).append("\",\"id\":").append(i)
+					.append("}}");
+		}
+		String payload = "{\"timeline\":{\"events\":[" + events + "]}}";
+
+		StructuredView view = mapper.map("startup", payload);
+
+		assertThat(view.tables()).hasSize(1);
+		StructuredView.DataTable table = view.tables().get(0);
+		assertThat(table.title()).isEqualTo("Slowest startup steps (25)");
+		assertThat(table.rows()).hasSize(25);
+		assertThat(table.rows().get(0).cells()).containsExactly("step-24", "25 s", "24", "-", "-");
+		assertThat(table.rows().get(24).cells()).containsExactly("step-0", "1 s", "0", "-", "-");
+		for (int i = 0; i < 25; i++) {
+			assertThat(table.rows().get(i).cells().get(0)).isEqualTo("step-" + (24 - i));
+		}
+	}
+
+	@Test
+	void mapsStartupStepsWithMissingInvalidOrNullDurationAsDashAndSortsThemLast() {
+		String payload = """
+				{
+				  "timeline": {
+				    "events": [
+				      { "startupStep": { "name": "no-duration" } },
+				      { "duration": "not-a-duration", "startupStep": { "name": "invalid-duration" } },
+				      { "duration": null, "startupStep": { "name": "null-duration" } },
+				      { "duration": "PT0.5S", "startupStep": { "name": "valid-duration" } }
+				    ]
+				  }
+				}
+				""";
+
+		StructuredView view = mapper.map("startup", payload);
+
+		assertThat(view.tables()).hasSize(1);
+		StructuredView.DataTable table = view.tables().get(0);
+		assertThat(table.rows()).hasSize(4);
+		assertThat(table.rows().get(0).cells()).containsExactly("valid-duration", "500 ms", "-", "-", "-");
+		assertThat(table.rows().get(1).cells()).containsExactly("no-duration", "-", "-", "-", "-");
+		assertThat(table.rows().get(2).cells()).containsExactly("invalid-duration", "-", "-", "-", "-");
+		assertThat(table.rows().get(3).cells()).containsExactly("null-duration", "-", "-", "-", "-");
+	}
+
+	@Test
+	void mapsStartupStepWithoutNameIdOrTagsAsDash() {
+		String payload = """
+				{
+				  "timeline": {
+				    "events": [
+				      { "duration": "PT0.25S" },
+				      { "duration": "PT0.1S", "startupStep": { "name": "null-ids", "id": null, "parentId": null } }
+				    ]
+				  }
+				}
+				""";
+
+		StructuredView view = mapper.map("startup", payload);
+
+		assertThat(view.tables()).hasSize(1);
+		assertThat(view.tables().get(0).rows()).hasSize(2);
+		assertThat(view.tables().get(0).rows().get(0).cells()).containsExactly("-", "250 ms", "-", "-", "-");
+		assertThat(view.tables().get(0).rows().get(1).cells()).containsExactly("null-ids", "100 ms", "-", "-", "-");
+	}
+
+	@Test
+	void joinsMultipleStartupTagsSkipsBlankKeysAndShowsMissingOrNullValuesAsDash() {
+		String payload = """
+				{
+				  "timeline": {
+				    "events": [
+				      {
+				        "duration": "PT0.1S",
+				        "startupStep": {
+				          "name": "spring.beans.instantiate",
+				          "id": 5,
+				          "parentId": 4,
+				          "tags": [
+				            { "key": "beanName", "value": "orderService" },
+				            { "key": "", "value": "ignored" },
+				            { "key": "beanType", "value": "com.example.OrderService" },
+				            { "key": "missingValue" },
+				            { "key": "nullValue", "value": null }
+				          ]
+				        }
+				      }
+				    ]
+				  }
+				}
+				""";
+
+		StructuredView view = mapper.map("startup", payload);
+
+		assertThat(view.tables()).hasSize(1);
+		assertThat(view.tables().get(0).rows().get(0).cells()).containsExactly(
+				"spring.beans.instantiate",
+				"100 ms",
+				"5",
+				"4",
+				"beanName=orderService, beanType=com.example.OrderService, missingValue=-, nullValue=-");
+	}
+
+	@Test
+	void keepsOriginalOrderForEqualDurationsAndTreatsNonStringDurationAsDash() {
+		String payload = """
+				{
+				  "timeline": {
+				    "events": [
+				      { "duration": "PT1S", "startupStep": { "name": "first" } },
+				      { "duration": "PT1S", "startupStep": { "name": "second" } },
+				      { "duration": 123, "startupStep": { "name": "numeric" } },
+				      { "duration": "PT2S", "startupStep": { "name": "slowest" } }
+				    ]
+				  }
+				}
+				""";
+
+		StructuredView view = mapper.map("startup", payload);
+
+		assertThat(view.tables()).hasSize(1);
+		StructuredView.DataTable table = view.tables().get(0);
+		assertThat(table.rows()).hasSize(4);
+		assertThat(table.rows().get(0).cells()).containsExactly("slowest", "2 s", "-", "-", "-");
+		assertThat(table.rows().get(1).cells()).containsExactly("first", "1 s", "-", "-", "-");
+		assertThat(table.rows().get(2).cells()).containsExactly("second", "1 s", "-", "-", "-");
+		assertThat(table.rows().get(3).cells()).containsExactly("numeric", "-", "-", "-", "-");
+	}
+
+	@Test
+	void mapsEmptyStartupToKeyValueFallback() {
+		for (String payload : new String[] {"{\"timeline\":{\"events\":[]}}", "{}"}) {
+			StructuredView view = mapper.map("startup", payload);
+
+			assertThat(view.tables()).isEmpty();
+			assertThat(view.keyValues()).hasSize(1);
+			assertThat(view.keyValues().get(0).title()).isEqualTo("Startup steps");
+			assertThat(view.keyValues().get(0).items()).containsExactly(
+					new StructuredView.KeyValue("steps", "none"));
+		}
+	}
 }

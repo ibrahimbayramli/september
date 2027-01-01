@@ -50,6 +50,7 @@ public class PayloadUiMapper {
 		mappers.put("scheduledtasks", (m, root, path) -> m.mapScheduledTasks(root));
 		mappers.put("mappings", (m, root, path) -> m.mapMappings(root));
 		mappers.put("httpexchanges", (m, root, path) -> m.mapHttpExchanges(root));
+		mappers.put("startup", (m, root, path) -> m.mapStartup(root));
 		mappers.put("conditions", (m, root, path) -> m.mapConditions(root));
 		mappers.put("sbom", (m, root, path) -> m.mapGenericObject("SBOM", root));
 		return Collections.unmodifiableMap(mappers);
@@ -620,6 +621,82 @@ public class PayloadUiMapper {
 		catch (DateTimeParseException ex) {
 			return "-";
 		}
+	}
+
+	private StructuredView mapStartup(JsonNode root) {
+		List<StartupStepRow> steps = new ArrayList<>();
+		JsonNode events = root.path("timeline").path("events");
+		if (events.isArray()) {
+			for (JsonNode event : events) {
+				JsonNode step = event.path("startupStep");
+				JsonNode duration = event.path("duration");
+				steps.add(new StartupStepRow(
+						asDisplay(step.path("name")),
+						parseDuration(duration),
+						formatDuration(duration),
+						asDisplay(step.path("id")),
+						asDisplay(step.path("parentId")),
+						formatStepTags(step.path("tags"))));
+			}
+		}
+		if (steps.isEmpty()) {
+			return new StructuredView(
+					null,
+					List.of(),
+					List.of(new StructuredView.KeyValueGroup(
+							"Startup steps",
+							List.of(new StructuredView.KeyValue("steps", "none")))),
+					null);
+		}
+		steps.sort(Comparator.comparing(
+				StartupStepRow::duration,
+				Comparator.nullsLast(Comparator.<Duration>reverseOrder())));
+		List<StructuredView.DataRow> rows = new ArrayList<>();
+		for (StartupStepRow step : steps) {
+			rows.add(new StructuredView.DataRow(
+					List.of(step.name(), step.durationText(), step.id(), step.parentId(), step.details()),
+					null));
+		}
+		return new StructuredView(
+				null,
+				List.of(StructuredView.DataTable.of(
+						"Slowest startup steps (" + rows.size() + ")",
+						List.of("Step", "Duration", "ID", "Parent ID", "Details"),
+						rows,
+						true,
+						"34%", "12%", "8%", "10%", "36%")),
+				List.of(),
+				null);
+	}
+
+	private Duration parseDuration(JsonNode node) {
+		if (!node.isString()) {
+			return null;
+		}
+		try {
+			return Duration.parse(node.asString());
+		}
+		catch (DateTimeParseException ex) {
+			return null;
+		}
+	}
+
+	private String formatStepTags(JsonNode tags) {
+		if (!tags.isArray() || tags.isEmpty()) {
+			return "-";
+		}
+		StringJoiner joiner = new StringJoiner(", ");
+		for (JsonNode tag : tags) {
+			String key = tag.path("key").asString("");
+			if (StringUtils.hasText(key)) {
+				joiner.add(key + "=" + asDisplay(tag.path("value")));
+			}
+		}
+		return joiner.length() == 0 ? "-" : joiner.toString();
+	}
+
+	private record StartupStepRow(
+			String name, Duration duration, String durationText, String id, String parentId, String details) {
 	}
 
 	private StructuredView mapMappings(JsonNode root) {
